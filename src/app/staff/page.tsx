@@ -45,7 +45,7 @@ const OrderCard = ({ order, onStatusChange, onEstimateChange }: { order: Order; 
                     <span>${order.total.toFixed(2)}</span>
                 </div>
                 <div className="mt-4 space-y-2">
-                    <p className="text-sm font-semibold">Status: <Badge variant="outline" className="pixel-border-sm">{order.status}</Badge></p>
+                    <div className="text-sm font-semibold">Status: <Badge variant="outline" className="pixel-border-sm">{order.status}</Badge></div>
                     {order.status === 'new' && (
                         <div className="grid grid-cols-2 gap-2">
                              <Button className="w-full pixel-border-sm" onClick={() => onStatusChange(order.id, 'preparing')}>Accept Order</Button>
