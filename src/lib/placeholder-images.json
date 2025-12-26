@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Mushroom Kingdom Pasta",
+      "imageUrl": "https://images.unsplash.com/photo-1597692493647-35763cb92183?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMG11c2hyb29tc3xlbnwwfHx8fDE3NjY3MjEwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pasta mushrooms"
+    },
+    {
+      "id": "2",
+      "description": "Fire Flower Curry",
+      "imageUrl": "https://images.unsplash.com/photo-1764314108477-f026172e32a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3BpY3klMjBjdXJyeXxlbnwwfHx8fDE3NjY2NTI4NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spicy curry"
+    },
+    {
+      "id": "3",
+      "description": "Yoshi's Egg Sandwich",
+      "imageUrl": "https://images.unsplash.com/photo-1687102624999-2615998b3ee5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlZ2clMjBzYW5kd2ljaHxlbnwwfHx8fDE3NjY3MjEwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "egg sandwich"
+    },
+    {
+      "id": "4",
+      "description": "Super Star Salad",
+      "imageUrl": "https://images.unsplash.com/photo-1662743086910-38419bbf7f34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVzaCUyMHNhbGFkfGVufDB8fHx8MTc2NjY5OTE1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh salad"
+    },
+    {
+      "id": "5",
+      "description": "Bowser's BBQ Burger",
+      "imageUrl": "https://images.unsplash.com/photo-1562244237-1b24f92f3c5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYnElMjBidXJnZXJ8ZW58MHx8fHwxNzY2NzIxMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bbq burger"
+    },
+    {
+      "id": "6",
+      "description": "Piranha Plant Popper",
+      "imageUrl": "https://images.unsplash.com/photo-1599599720234-2b9d304e18a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxqYWxhcGVubyUyMHBvcHBlcnN8ZW58MHx8fHwxNzY2NzIxMDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jalapeno poppers"
+    },
+    {
+      "id": "7",
+      "description": "Mario & Luigi Combo",
+      "imageUrl": "https://images.unsplash.com/photo-1585094611105-c1a4690b54d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmb29kJTIwY29tYm98ZW58MHx8fHwxNzY2NzIxMDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food combo"
+    },
+    {
+      "id": "qr-code",
+      "description": "Golden Coin QR Code",
+      "imageUrl": "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxciUyMGNvZGV8ZW58MHx8fHwxNzY2NjI5ODEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "qr code"
+    }
+  ]
 }
