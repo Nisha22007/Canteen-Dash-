@@ -240,7 +240,10 @@ export default function StudentPage() {
     const juices = menu.filter(i => i.category === "Juices");
     const drinks = menu.filter(i => i.category === "Drinks");
     const quickBites = menu.filter(i => i.category === "Quick Bites");
+    const mainCourse = menu.filter(i => i.category === "Main Course");
     const nonVeg = menu.filter(i => i.category === "Non-Veg");
+    const southIndian = menu.filter(i => i.category === "South Indian");
+    const sandwichAndEgg = menu.filter(i => i.category === "Sandwich & Egg");
 
     return (
         <div className="flex flex-col min-h-screen">
@@ -268,11 +271,32 @@ export default function StudentPage() {
                         {quickBites.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
+                
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold font-headline mb-4">The Main Quest (Main Course)</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {mainCourse.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Non-Veg</h2>
+                    <h2 className="text-3xl font-bold font-headline mb-4">Indian Non-Veg (Bowser's Castle)</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {nonVeg.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
+
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold font-headline mb-4">Yoshi's South Indian Special</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {southIndian.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
+
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold font-headline mb-4">Side Blocks (Sandwich & Egg)</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {sandwichAndEgg.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
 
