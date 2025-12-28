@@ -8,7 +8,8 @@ import LoadingBlock from '@/components/loading-block';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { MenuItem as MenuItemType, Order } from '@/lib/types';
-import { mockMenuItems, mockOrders } from '@/lib/mock-data';
+import { mockOrders } from '@/lib/mock-data';
+import { menuDB } from '@/lib/db';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -120,7 +121,7 @@ export default function StaffPage() {
             router.push('/login');
         } else if (user) {
             setOrders(mockOrders.filter(o => o.status !== 'completed'));
-            setMenuItems(mockMenuItems);
+            setMenuItems(menuDB.getMenuItems());
         }
     }, [user, loading, router]);
     
@@ -152,7 +153,12 @@ export default function StaffPage() {
     }
 
     const handleStockChange = (id: string, inStock: boolean) => {
-        setMenuItems(menuItems.map(item => item.id === id ? { ...item, inStock } : item));
+        menuDB.updateMenuItemStock(id, inStock);
+        setMenuItems(menuDB.getMenuItems());
+        toast({
+            title: "Inventory Updated",
+            description: `${menuItems.find(i => i.id === id)?.name} is now ${inStock ? 'available' : 'unavailable'}.`,
+        });
     }
     
     if (loading || !user) {

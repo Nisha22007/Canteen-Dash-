@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
-import { mockMenuItems, mockComboDeals, mockOrders } from '@/lib/mock-data';
+import { mockOrders } from '@/lib/mock-data';
+import { menuDB } from '@/lib/db';
 import type { MenuItem as MenuItemType, Order, CartItem } from '@/lib/types';
 import { FireFlowerIcon, MushroomIcon } from '@/components/pixel-icons';
 import { Badge } from '@/components/ui/badge';
@@ -201,7 +202,7 @@ export default function StudentPage() {
             router.push('/login');
         } else if(user) {
             // Fetch menu in a real app
-            setMenu(mockMenuItems);
+            setMenu(menuDB.getMenuItems());
         }
     }, [user, loading, router]);
     
@@ -236,14 +237,16 @@ export default function StudentPage() {
             </div>
         );
     }
+    
+    const menuItems = menuDB.getMenuItems();
 
-    const juices = menu.filter(i => i.category === "Juices");
-    const drinks = menu.filter(i => i.category === "Drinks");
-    const quickBites = menu.filter(i => i.category === "Quick Bites");
-    const mainCourse = menu.filter(i => i.category === "Main Course");
-    const nonVeg = menu.filter(i => i.category === "Non-Veg");
-    const southIndian = menu.filter(i => i.category === "South Indian");
-    const sandwichAndEgg = menu.filter(i => i.category === "Sandwich & Egg");
+    const juices = menuItems.filter(i => i.category === "Juices");
+    const drinks = menuItems.filter(i => i.category === "Drinks");
+    const quickBites = menuItems.filter(i => i.category === "Quick Bites");
+    const mainCourse = menuItems.filter(i => i.category === "Main Course");
+    const nonVeg = menuItems.filter(i => i.category === "Non-Veg");
+    const southIndian = menuItems.filter(i => i.category === "South Indian");
+    const sandwichAndEgg = menuItems.filter(i => i.category === "Sandwich & Egg");
 
     return (
         <div className="flex flex-col min-h-screen">
@@ -300,7 +303,7 @@ export default function StudentPage() {
                     </div>
                 </div>
 
-                <CartSheet cart={cart} menuItems={menu} updateCart={updateCart} clearCart={clearCart}/>
+                <CartSheet cart={cart} menuItems={menuItems} updateCart={updateCart} clearCart={clearCart}/>
             </main>
         </div>
     );
