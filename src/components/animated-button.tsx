@@ -1,12 +1,14 @@
 'use client';
 
-import React, from 'react';
+import React from 'react';
 import { MushroomIcon } from './pixel-icons';
 
 type Sparkle = {
   id: number;
   x: number;
   y: number;
+  angle: number;
+  distance: number;
 };
 
 const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
@@ -17,20 +19,24 @@ const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const newSparkle: Sparkle = {
-      id: Date.now(),
+    const newSparkles: Sparkle[] = Array.from({ length: 8 }).map((_, i) => ({
+      id: Date.now() + i,
       x,
       y,
-    };
+      angle: (i / 8) * 360,
+      distance: Math.random() * 40 + 30,
+    }));
 
-    setSparkles((prev) => [...prev, newSparkle]);
+    setSparkles((prev) => [...prev, ...newSparkles]);
 
-    // Clean up sparkle after animation
+    // Clean up sparkles after animation
     setTimeout(() => {
       setSparkles((currentSparkles) =>
-        currentSparkles.filter((sparkle) => sparkle.id !== newSparkle.id)
+        currentSparkles.filter(
+          (sparkle) => !newSparkles.some((s) => s.id === sparkle.id)
+        )
       );
-    }, 500);
+    }, 1000);
   };
 
   return (
@@ -43,12 +49,13 @@ const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
         {sparkles.map((sparkle) => (
           <MushroomIcon
             key={sparkle.id}
-            className="absolute animate-sparkle"
+            className="absolute animate-firework"
             style={{
               left: sparkle.x,
               top: sparkle.y,
-              transform: 'translate(-50%, -50%)',
-            }}
+              '--angle': `${sparkle.angle}deg`,
+              '--distance': `${sparkle.distance}px`,
+            } as React.CSSProperties}
           />
         ))}
       </div>
