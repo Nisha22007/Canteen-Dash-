@@ -19,12 +19,12 @@ const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const newSparkles: Sparkle[] = Array.from({ length: 8 }).map((_, i) => ({
+    const newSparkles: Sparkle[] = Array.from({ length: 12 }).map((_, i) => ({
       id: Date.now() + i,
       x,
       y,
-      angle: (i / 8) * 360,
-      distance: Math.random() * 40 + 30,
+      angle: (i / 12) * 360,
+      distance: Math.random() * 50 + 40,
     }));
 
     setSparkles((prev) => [...prev, ...newSparkles]);
