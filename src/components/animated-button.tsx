@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, from 'react';
 import { MushroomIcon } from './pixel-icons';
-import { cn } from '@/lib/utils';
 
 type Sparkle = {
   id: number;
@@ -11,7 +10,7 @@ type Sparkle = {
 };
 
 const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
-  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
+  const [sparkles, setSparkles] = React.useState<Sparkle[]>([]);
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -32,9 +31,6 @@ const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
         currentSparkles.filter((sparkle) => sparkle.id !== newSparkle.id)
       );
     }, 500);
-
-    // If the child is a button with its own click handler, we might need to manually trigger it.
-    // However, since we're using Next.js Links, the navigation will happen automatically.
   };
 
   return (
@@ -43,7 +39,7 @@ const AnimatedButton = ({ children }: { children: React.ReactNode }) => {
       onClick={handleClick}
     >
       {children}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden rounded-md">
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden rounded-md z-10">
         {sparkles.map((sparkle) => (
           <MushroomIcon
             key={sparkle.id}
