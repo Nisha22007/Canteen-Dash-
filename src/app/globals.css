@@ -98,6 +98,21 @@
     75% { transform: translateX(38px) rotate(-30deg); }
   }
 
+  @keyframes sparkle {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(2.5);
+      opacity: 0;
+    }
+  }
+
   .animate-hop {
     animation: hop 1s ease-in-out infinite;
   }
@@ -109,5 +124,9 @@
   .animate-run-leg-2 {
       animation: run-leg-2 0.5s linear infinite;
       transform-origin: top left;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 0.5s ease-out forwards;
   }
 }

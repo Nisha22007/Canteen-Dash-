@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CupSoda, Pizza, Utensils } from 'lucide-react';
+import AnimatedButton from '@/components/animated-button';
 
 export default function Home() {
   return (
@@ -20,16 +21,20 @@ export default function Home() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md z-10">
-        <Button asChild size="lg" className="h-16 text-lg pixel-border hover:bg-accent hover:text-accent-foreground transition-transform transform hover:-translate-y-1">
-          <Link href="/student">
-            Student Portal <ArrowRight className="ml-2 h-6 w-6" />
-          </Link>
-        </Button>
-        <Button asChild size="lg" variant="secondary" className="h-16 text-lg pixel-border hover:bg-primary hover:text-primary-foreground transition-transform transform hover:-translate-y-1">
-          <Link href="/staff">
-            Staff Dashboard <ArrowRight className="ml-2 h-6 w-6" />
-          </Link>
-        </Button>
+        <AnimatedButton>
+          <Button asChild size="lg" className="h-16 text-lg pixel-border hover:bg-accent hover:text-accent-foreground transition-transform transform hover:-translate-y-1 w-full">
+            <Link href="/student">
+              Student Portal <ArrowRight className="ml-2 h-6 w-6" />
+            </Link>
+          </Button>
+        </AnimatedButton>
+        <AnimatedButton>
+          <Button asChild size="lg" variant="secondary" className="h-16 text-lg pixel-border hover:bg-primary hover:text-primary-foreground transition-transform transform hover:-translate-y-1 w-full">
+            <Link href="/staff">
+              Staff Dashboard <ArrowRight className="ml-2 h-6 w-6" />
+            </Link>
+          </Button>
+        </AnimatedButton>
       </div>
       <div className="mt-12 text-muted-foreground text-sm z-10">
         <p>© {new Date().getFullYear()} Canteen Dash. All rights reserved.</p>
