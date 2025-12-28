@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "1",
-      "description": "Mushroom Kingdom Pasta",
-      "imageUrl": "https://images.unsplash.com/photo-1597692493647-35763cb92183?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMG11c2hyb29tc3xlbnwwfHx8fDE3NjY3MjEwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pasta mushrooms"
+      "description": "Sada Dosa",
+      "imageUrl": "https://storage.googleapis.com/aifirebase-7033b.appspot.com/uploads/2f534e6a-72ae-4c74-a745-f09b23b3203f.png",
+      "imageHint": "sada dosa"
     },
     {
       "id": "2",
