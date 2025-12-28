@@ -38,7 +38,7 @@ export const mockComboDeals: MenuItem[] = [
     category: 'normal',
     inStock: true,
     image: "7",
-    imageHint": "food combo"
+    imageHint: "food combo"
   },
 ];
 
