@@ -14,7 +14,7 @@ export default function Home() {
         <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
           Canteen Dash
         </h1>
-        <p className="text-xl md:text-2xl mt-4 text-foreground/80 font-medium">
+        <p className="text-xl md:text-2xl mt-4 text-foreground/80 font-pixel">
           Press Start to Order
         </p>
       </div>
