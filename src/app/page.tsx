@@ -1,10 +1,15 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CupSoda, Pizza, Utensils } from 'lucide-react';
 
 export default function Home() {
   return (
     <main className="relative flex flex-col items-center justify-center min-h-screen bg-background p-4 text-center overflow-hidden">
+      {/* Decorative Icons */}
+      <Utensils className="absolute top-1/4 left-1/4 h-32 w-32 text-primary/10 -translate-x-1/2 -translate-y-1/2" />
+      <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
+      <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
+
       <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border z-10">
         <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
           Canteen Dash
