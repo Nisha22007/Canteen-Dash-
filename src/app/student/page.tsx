@@ -89,7 +89,7 @@ const MenuItem = ({ item, onAddToCart }: { item: MenuItemType, onAddToCart: (ite
             </CardHeader>
             <CardContent className="flex-grow flex flex-col justify-end">
                 <div className="flex justify-between items-center mt-4">
-                    <p className="text-xl font-bold">${item.price.toFixed(2)}</p>
+                    <p className="text-xl font-bold">₹{item.price.toFixed(2)}</p>
                     <Badge variant={item.inStock ? 'default' : 'destructive'} className="pixel-border-sm">
                         {item.inStock ? 'In Stock' : 'Out of Stock'}
                     </Badge>
@@ -148,7 +148,7 @@ const CartSheet = ({ cart, menuItems, updateCart, clearCart }: { cart: CartItem[
                                 <Image src={getImageUrl(item.image!)} alt={item.name!} width={64} height={64} className="rounded-md pixel-border-sm" data-ai-hint={getImageHint(item.image!)} />
                                 <div className="flex-grow">
                                     <p className="font-semibold">{item.name}</p>
-                                    <p className="text-sm text-muted-foreground">${item.price!.toFixed(2)}</p>
+                                    <p className="text-sm text-muted-foreground">₹{item.price!.toFixed(2)}</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => updateCart(item.id!, item.quantity - 1)}>
@@ -169,7 +169,7 @@ const CartSheet = ({ cart, menuItems, updateCart, clearCart }: { cart: CartItem[
                         <div className="space-y-4 my-4">
                              <div className="flex justify-between items-center text-xl font-bold">
                                 <span>Total</span>
-                                <span>${total.toFixed(2)}</span>
+                                <span>₹{total.toFixed(2)}</span>
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="arrival-time">Target Arrival Time</Label>

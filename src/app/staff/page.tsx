@@ -42,7 +42,7 @@ const OrderCard = ({ order, onStatusChange, onEstimateChange }: { order: Order; 
                 <Separator className="my-4" />
                 <div className="flex justify-between items-center font-bold text-lg">
                     <span>Total:</span>
-                    <span>${order.total.toFixed(2)}</span>
+                    <span>₹{order.total.toFixed(2)}</span>
                 </div>
                 <div className="mt-4 space-y-2">
                     <div className="text-sm font-semibold">Status: <Badge variant="outline" className="pixel-border-sm">{order.status}</Badge></div>
@@ -88,7 +88,7 @@ const MenuInventory = ({ items, onStockChange }: { items: MenuItemType[]; onStoc
                         <div key={item.id} className="flex items-center justify-between p-2 rounded-md bg-card border">
                             <div>
                                 <p className="font-semibold">{item.name}</p>
-                                <p className="text-sm text-muted-foreground">${item.price.toFixed(2)}</p>
+                                <p className="text-sm text-muted-foreground">₹{item.price.toFixed(2)}</p>
                             </div>
                             <div className="flex items-center space-x-2">
                                 <Label htmlFor={`stock-${item.id}`} className={item.inStock ? 'text-green-600' : 'text-red-600'}>
