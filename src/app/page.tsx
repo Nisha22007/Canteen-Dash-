@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 export default function Home() {
   return (
     <main className="flex flex-col items-center justify-center min-h-screen bg-background p-4 text-center">
-      <div className="relative mb-8 p-4 bg-blue-500/10 rounded-lg pixel-border">
+      <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border">
         <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
           Canteen Dash
         </h1>

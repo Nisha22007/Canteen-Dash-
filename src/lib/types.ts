@@ -5,7 +5,7 @@ export type MenuItem = {
   name: string;
   description: string;
   price: number;
-  category: 'veg' | 'spicy' | 'normal';
+  category: 'veg' | 'spicy' | 'normal' | 'Juices' | 'Drinks' | 'Quick Bites' | 'Non-Veg';
   inStock: boolean;
   image: string;
   imageHint: string;

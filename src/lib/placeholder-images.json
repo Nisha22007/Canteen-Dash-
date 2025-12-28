@@ -47,6 +47,42 @@
       "description": "Golden Coin QR Code",
       "imageUrl": "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxxciUyMGNvZGV8ZW58MHx8fHwxNzY2NjI5ODEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "qr code"
+    },
+    {
+      "id": "8",
+      "description": "Orange Juice",
+      "imageUrl": "https://images.unsplash.com/photo-1613478223719-2ab802602423?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvcmFuZ2UlMjBqdWljZXxlbnwwfHx8fDE3NjY4Njk3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "orange juice"
+    },
+    {
+      "id": "9",
+      "description": "Watermelon Juice",
+      "imageUrl": "https://images.unsplash.com/photo-1680954464671-6191ab264214?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3YXRlcm1lbG9uJTIwanVpY2V8ZW58MHx8fHwxNzY2OTEwMDU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "watermelon juice"
+    },
+    {
+      "id": "10",
+      "description": "Cold Coffee",
+      "imageUrl": "https://images.unsplash.com/photo-1530373239216-42518e6b4063?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xkJTIwY29mZmVlfGVufDB8fHx8MTc2NjkxMDA1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cold coffee"
+    },
+    {
+      "id": "11",
+      "description": "Chocolate Shake",
+      "imageUrl": "https://images.unsplash.com/photo-1696487773811-ac53d45bd252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaG9jb2xhdGUlMjBzaGFrZXxlbnwwfHx8fDE3NjY5MTAwNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate shake"
+    },
+    {
+      "id": "12",
+      "description": "Vada Pav",
+      "imageUrl": "https://images.unsplash.com/photo-1631788012442-633d4f91ad31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2YWRhJTIwcGF2fGVufDB8fHx8MTc2NjkxMDA1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vada pav"
+    },
+    {
+      "id": "13",
+      "description": "Chicken Biryani",
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hpY2tlbiUyMGJpcnlhbml8ZW58MHx8fHwxNzY2ODI5NjY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chicken biryani"
     }
   ]
 }

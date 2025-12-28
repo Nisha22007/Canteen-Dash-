@@ -34,24 +34,24 @@ const getImageHint = (id: string) => {
 
 const CrowdMeter = () => {
     const crowdLevel = mockOrders.filter(o => o.status === 'new' || o.status === 'preparing').length;
-    let level = "World 1-1";
-    let color = "bg-green-500";
-    let width = "w-1/4";
-    if (crowdLevel > 1 && crowdLevel <= 3) {
-        level = "World 4-2";
-        color = "bg-yellow-500";
-        width = "w-1/2";
-    } else if (crowdLevel > 3) {
-        level = "Boss Level";
-        color = "bg-red-500";
-        width = "w-full";
-    }
+    
+    const getCrowdStatus = (activeOrdersCount: number) => {
+      if (activeOrdersCount <= 5) {
+        return { label: "WORLD 1-1", sub: "Very Peaceful", color: "bg-green-500", width: "w-1/3" };
+      } else if (activeOrdersCount <= 15) {
+        return { label: "WORLD 4-1", sub: "Getting Busy!", color: "bg-yellow-500", width: "w-2/3" };
+      } else {
+        return { label: "FINAL BOSS LEVEL", sub: "SUPER CROWDED!", color: "bg-red-500", width: "w-full" };
+      }
+    };
+    
+    const { label, sub, color, width } = getCrowdStatus(crowdLevel);
 
     return (
         <Card className="mb-6 pixel-border">
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">Crowd Meter</CardTitle>
-                <CardDescription>{level} ({crowdLevel} active orders)</CardDescription>
+                <CardTitle className="text-2xl font-headline">{label}</CardTitle>
+                <CardDescription>{sub} ({crowdLevel} active orders)</CardDescription>
             </CardHeader>
             <CardContent>
                 <div className="w-full bg-muted-foreground/20 rounded-full h-4 pixel-border-sm">
@@ -62,57 +62,45 @@ const CrowdMeter = () => {
     );
 };
 
-const ComboDeals = () => (
-    <div className="mb-8">
-        <h2 className="text-3xl font-bold font-headline mb-4">Mario & Luigi's Deals</h2>
-        <Carousel>
-            <CarouselContent>
-                {mockComboDeals.map(item => (
-                    <CarouselItem key={item.id}>
-                        <Card className="overflow-hidden pixel-border">
-                            <div className="relative h-48 w-full">
-                                <Image src={getImageUrl(item.image)} alt={item.name} fill style={{objectFit: 'cover'}} data-ai-hint={getImageHint(item.image)} />
-                            </div>
-                            <CardHeader>
-                                <CardTitle>{item.name}</CardTitle>
-                                <CardDescription>{item.description}</CardDescription>
-                            </CardHeader>
-                            <CardContent className="flex justify-between items-center">
-                                <p className="text-2xl font-bold text-primary">${item.price.toFixed(2)}</p>
-                                <Button className="pixel-border-sm">Add Combo to Cart</Button>
-                            </CardContent>
-                        </Card>
-                    </CarouselItem>
-                ))}
-            </CarouselContent>
-        </Carousel>
-    </div>
-);
+const MenuItem = ({ item, onAddToCart }: { item: MenuItemType, onAddToCart: (itemId: string) => void }) => {
+    
+    const getIcon = (category: string) => {
+        switch (category) {
+            case 'Juices':
+            case 'spicy':
+                return <FireFlowerIcon className="absolute top-2 right-2 bg-white/70 p-1 rounded-full" />;
+            case 'veg':
+                return <MushroomIcon className="absolute top-2 right-2 bg-white/70 p-1 rounded-full" />;
+            // Add other cases for new icons if necessary
+            default:
+                return null;
+        }
+    }
 
-const MenuItem = ({ item, onAddToCart }: { item: MenuItemType, onAddToCart: (itemId: string) => void }) => (
-    <Card className="flex flex-col pixel-border h-full">
-        <div className="relative h-40 w-full">
-            <Image src={getImageUrl(item.image)} alt={item.name} fill style={{objectFit: 'cover'}} data-ai-hint={getImageHint(item.image)} />
-            {item.category === 'veg' && <MushroomIcon className="absolute top-2 right-2 bg-white/70 p-1 rounded-full" />}
-            {item.category === 'spicy' && <FireFlowerIcon className="absolute top-2 right-2 bg-white/70 p-1 rounded-full" />}
-        </div>
-        <CardHeader>
-            <CardTitle>{item.name}</CardTitle>
-            <CardDescription>{item.description}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex-grow flex flex-col justify-end">
-             <div className="flex justify-between items-center mt-4">
-                <p className="text-xl font-bold">${item.price.toFixed(2)}</p>
-                <Badge variant={item.inStock ? 'default' : 'destructive'} className="pixel-border-sm">
-                    {item.inStock ? 'In Stock' : 'Out of Stock'}
-                </Badge>
+    return (
+        <Card className="flex flex-col pixel-border h-full">
+            <div className="relative h-40 w-full">
+                <Image src={getImageUrl(item.image)} alt={item.name} fill style={{ objectFit: 'cover' }} data-ai-hint={getImageHint(item.image)} />
+                {getIcon(item.category)}
             </div>
-            <Button className="w-full mt-4 pixel-border-sm" disabled={!item.inStock} onClick={() => onAddToCart(item.id)}>
-                Add to Cart
-            </Button>
-        </CardContent>
-    </Card>
-);
+            <CardHeader>
+                <CardTitle>{item.name}</CardTitle>
+                <CardDescription>{item.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex flex-col justify-end">
+                <div className="flex justify-between items-center mt-4">
+                    <p className="text-xl font-bold">${item.price.toFixed(2)}</p>
+                    <Badge variant={item.inStock ? 'default' : 'destructive'} className="pixel-border-sm">
+                        {item.inStock ? 'In Stock' : 'Out of Stock'}
+                    </Badge>
+                </div>
+                <Button className="w-full mt-4 pixel-border-sm" disabled={!item.inStock} onClick={() => onAddToCart(item.id)}>
+                    Add to Cart
+                </Button>
+            </CardContent>
+        </Card>
+    );
+}
 
 const CartSheet = ({ cart, menuItems, updateCart, clearCart }: { cart: CartItem[], menuItems: MenuItemType[], updateCart: (itemId: string, quantity: number) => void, clearCart: () => void }) => {
     const { toast } = useToast();
@@ -248,17 +236,42 @@ export default function StudentPage() {
         );
     }
 
+    const juices = menu.filter(i => i.category === "Juices");
+    const drinks = menu.filter(i => i.category === "Drinks");
+    const quickBites = menu.filter(i => i.category === "Quick Bites");
+    const nonVeg = menu.filter(i => i.category === "Non-Veg");
+
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
             <main className="container mx-auto p-4 md:p-8">
                 <CrowdMeter />
-                <ComboDeals />
                 
+                <div className="mb-8 p-4 rounded-lg bg-orange-400/80 pixel-border">
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">🔥 FIRE FLOWERS (FRESH JUICES)</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {juices.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
+
+                <div className="mb-8 p-4 rounded-lg bg-blue-400/80 pixel-border">
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">❄️ ICE FLOWERS (COLD DRINKS)</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {drinks.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
+
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Full Menu</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {menu.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    <h2 className="text-3xl font-bold font-headline mb-4">Quick Bites</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {quickBites.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
+                    </div>
+                </div>
+
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold font-headline mb-4">Non-Veg</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {nonVeg.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
 
