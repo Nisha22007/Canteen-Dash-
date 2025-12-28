@@ -194,6 +194,7 @@ export default function StudentPage() {
     const router = useRouter();
     const [menu, setMenu] = useState<MenuItemType[]>([]);
     const [cart, setCart] = useState<CartItem[]>([]);
+    const { toast } = useToast();
 
     useEffect(() => {
         if (!loading && !user) {
