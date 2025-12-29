@@ -75,6 +75,12 @@ const nextConfig: NextConfig = {
         hostname: 'www.smashbros.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'raw.githubusercontent.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

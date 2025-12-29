@@ -38,32 +38,32 @@ const MarioChar = ({
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{ backgroundColor: '#3b6bc4'}}>
+    <div className="relative my-4 h-[90px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{ backgroundColor: '#3b6bc4'}}>
       {/* LINGUINI (LUIGI) */}
-      <MarioChar
-        uri="https://www.smashbros.com/assets_v2/img/character/luigi/main.png"
-        speed="4s"
-        delay="0s"
-        size={70}
+      <MarioChar 
+        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" 
+        speed={"4s"} 
+        delay={"0s"} 
+        size={60}
       />
       
       {/* MARIO */}
-      <MarioChar
-        uri="https://www.smashbros.com/assets_v2/img/character/mario/main.png"
-        speed="6s"
-        delay="2s"
-        size={65}
+      <MarioChar 
+        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" 
+        speed={"5.5s"} 
+        delay={"1.5s"} 
+        size={60}
       />
 
       {/* PEACH */}
-      <MarioChar
-        uri="https://www.smashbros.com/assets_v2/img/character/peach/main.png"
-        speed="8s"
-        delay="4s"
-        size={65}
+      <MarioChar 
+        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" 
+        speed={"7s"} 
+        delay={"3s"} 
+        size={60}
       />
-
-      <div className="h-[5px] w-full bg-black" />
+      
+      <div className="absolute bottom-0 w-full h-[8px]" style={{backgroundColor: '#4d2a15'}} />
     </div>
   );
 }
