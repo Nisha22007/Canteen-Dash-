@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CupSoda, Pizza, Utensils } from 'lucide-react';
 import AnimatedButton from '@/components/animated-button';
-import { MushroomIcon } from '@/components/pixel-icons';
+import { MushroomIcon, StarIcon } from '@/components/pixel-icons';
 
 export default function Home() {
   return (
@@ -14,9 +14,16 @@ export default function Home() {
 
       <div className="relative z-10 w-full max-w-2xl">
         <div className="relative p-8 md:p-12 bg-card/80 rounded-lg pixel-border">
+          <StarIcon className="absolute -top-10 -left-10 h-16 w-16 animate-sparkle" />
           <MushroomIcon className="absolute -top-5 -left-5 h-12 w-12" />
+
+          <StarIcon className="absolute -top-10 -right-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.2s' }} />
           <MushroomIcon className="absolute -top-5 -right-5 h-12 w-12 -scale-x-100" />
+          
+          <StarIcon className="absolute -bottom-10 -left-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.4s' }} />
           <MushroomIcon className="absolute -bottom-5 -left-5 h-12 w-12" />
+
+          <StarIcon className="absolute -bottom-10 -right-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.6s' }}/>
           <MushroomIcon className="absolute -bottom-5 -right-5 h-12 w-12 -scale-x-100" />
 
           <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border">
