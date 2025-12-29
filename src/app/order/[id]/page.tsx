@@ -36,7 +36,7 @@ const statusSteps = {
 
 const ReadyForPickup = () => (
     <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm">
-        <h3 className="text-2xl font-bold text-accent-foreground mb-4 text-shadow-sm">Collect Your Order!</h3>
+        <h3 className="text-2xl font-bold text-accent font-pixel mb-4 text-shadow-sm">Collect Your Order!</h3>
          <div className="flex justify-center">
             <div className="relative w-[200px] h-[200px]">
                 <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
@@ -108,7 +108,7 @@ export default function OrderStatusPage() {
 
                     <Card className="w-full pixel-border">
                         <CardHeader>
-                            <CardTitle className="text-3xl font-headline text-shadow-sm">Your Order Status</CardTitle>
+                            <CardTitle className="text-3xl font-pixel text-shadow">Your Order Status</CardTitle>
                             <CardDescription>Order #{order.id.split('-')[1]}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">

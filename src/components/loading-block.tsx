@@ -38,7 +38,7 @@ export default function LoadingBlock() {
       <div className="relative w-32 h-32 animate-hop">
         <MarioChef />
       </div>
-      <p className="text-lg font-semibold text-muted-foreground animate-pulse">
+      <p className="text-lg font-semibold text-muted-foreground animate-pulse font-pixel">
         Loading Level...
       </p>
     </div>

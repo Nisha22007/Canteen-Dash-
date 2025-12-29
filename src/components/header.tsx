@@ -26,7 +26,7 @@ export default function Header() {
         <div className="flex gap-6 md:gap-10">
           <Link href="/" className="flex items-center space-x-2">
             <UtensilsCrossed className="h-6 w-6 text-primary" />
-            <span className="inline-block font-bold text-xl font-headline">Canteen Dash</span>
+            <span className="inline-block font-bold text-xl font-pixel text-shadow-sm">Canteen Dash</span>
           </Link>
           <nav className="hidden md:flex gap-6">
             <Link

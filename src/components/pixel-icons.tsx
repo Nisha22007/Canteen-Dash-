@@ -5,8 +5,8 @@ const svgProps = {
   className: "w-6 h-6",
 };
 
-export const MushroomIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" {...svgProps} className={cn(svgProps.className, className)}>
+export const MushroomIcon = ({ className, ...props }: { className?: string; style?: React.CSSProperties }) => (
+  <svg viewBox="0 0 16 16" {...svgProps} className={cn(svgProps.className, className)} {...props}>
     <path fill="#7c0a02" d="M4,10 h8 v2 h-1 v2 h-6 v-2 h-1 z" />
     <path fill="#e4000f" d="M3,6 h10 v4 h-1 v-1 h-1 v-1 H5 v1 H4 v1 H3 z" />
     <path fill="#fff" d="M5,7 h2 v2 H5 z M9,7 h2 v2 H9 z" />

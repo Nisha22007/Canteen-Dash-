@@ -23,7 +23,7 @@ const OrderCard = ({ order, onStatusChange, onEstimateChange }: { order: Order; 
     return (
         <Card className="mb-4 pixel-border">
             <CardHeader>
-                <CardTitle className="flex justify-between items-start">
+                <CardTitle className="flex justify-between items-start text-shadow-sm">
                     <span>Order #{order.id.split('-')[1]}</span>
                     {order.isFaculty && <Badge className="pixel-border-sm bg-yellow-400 text-black"><Star className="w-4 h-4 mr-1" />Faculty Express</Badge>}
                 </CardTitle>
@@ -79,7 +79,7 @@ const OrderCard = ({ order, onStatusChange, onEstimateChange }: { order: Order; 
 const MenuInventory = ({ items, onStockChange }: { items: MenuItemType[]; onStockChange: (id: string, inStock: boolean) => void }) => (
     <Card className="pixel-border h-full">
         <CardHeader>
-            <CardTitle className="text-2xl font-headline">Menu Inventory</CardTitle>
+            <CardTitle className="text-2xl font-pixel text-shadow">Menu Inventory</CardTitle>
             <CardDescription>Toggle item availability in real-time.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -182,7 +182,7 @@ export default function StaffPage() {
                     <div className="lg:col-span-2">
                         <Card className="pixel-border h-full">
                             <CardHeader>
-                                <CardTitle className="text-2xl font-headline">Incoming Orders</CardTitle>
+                                <CardTitle className="text-2xl font-pixel text-shadow">Incoming Orders</CardTitle>
                                 <CardDescription>Manage and update order statuses.</CardDescription>
                             </CardHeader>
                             <CardContent>

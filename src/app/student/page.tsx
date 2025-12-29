@@ -51,7 +51,7 @@ const CrowdMeter = () => {
     return (
         <Card className="mb-6 pixel-border">
             <CardHeader>
-                <CardTitle className="text-2xl font-headline">{label}</CardTitle>
+                <CardTitle className="text-2xl font-pixel text-shadow">{label}</CardTitle>
                 <CardDescription>{sub} ({crowdLevel} active orders)</CardDescription>
             </CardHeader>
             <CardContent>
@@ -138,7 +138,7 @@ const CartSheet = ({ cart, menuItems, updateCart, clearCart }: { cart: CartItem[
             </SheetTrigger>
             <SheetContent className="w-[400px] sm:w-[540px] flex flex-col">
                 <SheetHeader>
-                    <SheetTitle className="text-2xl font-headline">Your Order</SheetTitle>
+                    <SheetTitle className="text-2xl font-pixel text-shadow-sm">Your Order</SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="flex-grow my-4">
                     {cartDetails.length === 0 ? (
@@ -269,35 +269,35 @@ export default function StudentPage() {
                 </div>
 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Quick Bites</h2>
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">Quick Bites</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {quickBites.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
                 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">The Main Quest (Main Course)</h2>
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">The Main Quest (Main Course)</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {mainCourse.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Indian Non-Veg (Bowser's Castle)</h2>
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">Indian Non-Veg (Bowser's Castle)</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {nonVeg.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Yoshi's South Indian Special</h2>
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">Yoshi's South Indian Special</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {southIndian.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
                 </div>
 
                 <div className="mb-8">
-                    <h2 className="text-3xl font-bold font-headline mb-4">Side Blocks (Sandwich & Egg)</h2>
+                    <h2 className="text-3xl font-bold font-pixel mb-4 text-shadow-sm">Side Blocks (Sandwich & Egg)</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {sandwichAndEgg.map(item => <MenuItem key={item.id} item={item} onAddToCart={addToCart} />)}
                     </div>
