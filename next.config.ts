@@ -56,10 +56,11 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'piskel-imgstore-b.appspot.com',
         port: '',
-pathname: '/**',
+        pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https'
+,
         hostname: 'i.gifer.com',
         port: '',
         pathname: '/**',
