@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import Header from '@/components/header';
@@ -11,11 +11,11 @@ import { mockOrders } from '@/lib/mock-data';
 import type { Order } from '@/lib/types';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
-import { MessageSquare, CheckCircle, Utensils, CupSoda, Pizza } from 'lucide-react';
+import { MessageSquare, CupSoda, Pizza } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { MushroomIcon, StarIcon } from '@/components/pixel-icons';
+import { FireFlowerIcon, MushroomIcon, StarIcon } from '@/components/pixel-icons';
 
 const getImageUrl = (id: string) => {
     const img = PlaceHolderImages.find(p => p.id === id);
@@ -34,6 +34,56 @@ const statusSteps = {
     completed: { value: 100, label: "Order Completed" },
 };
 
+type Firework = {
+  id: number;
+  angle: number;
+  distance: number;
+};
+
+const GoldenCoin = ({ order }: { order: Order }) => {
+    const [fireworks, setFireworks] = useState<Firework[]>([]);
+
+    useEffect(() => {
+        if (order.status === 'ready') {
+            const newFireworks: Firework[] = Array.from({ length: 20 }).map((_, i) => ({
+              id: Date.now() + i,
+              angle: (i / 20) * 360,
+              distance: Math.random() * 80 + 50,
+            }));
+            setFireworks(newFireworks);
+
+            const timer = setTimeout(() => setFireworks([]), 1200);
+            return () => clearTimeout(timer);
+        }
+    }, [order.status]);
+
+    return (
+        <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm relative">
+            <h3 className="text-2xl font-bold text-accent-foreground mb-4 text-shadow-sm">Scan Your Golden Coin!</h3>
+            <div className="flex justify-center">
+                 <div className="relative w-[220px] h-[220px] flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full bg-yellow-400 animate-glow pixel-border z-0"></div>
+                     <div className="relative z-10 w-[200px] h-[200px]">
+                        <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
+                        {fireworks.map((sparkle) => (
+                           <FireFlowerIcon
+                                key={sparkle.id}
+                                className="absolute top-1/2 left-1/2 text-orange-500 animate-firework"
+                                style={{
+                                '--angle': `${sparkle.angle}deg`,
+                                '--distance': `${sparkle.distance}px`,
+                                } as React.CSSProperties}
+                            />
+                        ))}
+                     </div>
+                </div>
+            </div>
+            <p className="mt-4 text-muted-foreground">Show this at the counter to collect your order.</p>
+        </div>
+    );
+};
+
+
 export default function OrderStatusPage() {
     const { user, loading } = useAuth();
     const router = useRouter();
@@ -47,9 +97,13 @@ export default function OrderStatusPage() {
         if (!loading && !user) {
             router.push('/login');
         } else if (user) {
-            // In a real app, fetch this order by ID
             const foundOrder = mockOrders.find(o => o.id.includes(orderId.split('-')[1]));
-            setOrder(foundOrder || mockOrders[1]); // Fallback to a mock order
+            if (foundOrder) {
+                setOrder(foundOrder);
+            } else {
+                 // If no specific order found, create a mock one with the ID from URL
+                setOrder({...mockOrders[2], id: orderId}); // Use ready status by default
+            }
         }
     }, [user, loading, router, orderId]);
 
@@ -76,9 +130,8 @@ export default function OrderStatusPage() {
             <Header />
             <main className="container mx-auto p-4 md:p-8 flex-grow flex items-center justify-center relative overflow-hidden">
                 {/* Decorative Icons */}
-                <Utensils className="absolute top-1/4 left-1/4 h-32 w-32 text-primary/10 -translate-x-1/2 -translate-y-1/2" />
-                <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
-                <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
+                <CupSoda className="absolute top-1/4 left-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
+                <Pizza className="absolute bottom-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
 
                 <div className="relative w-full max-w-2xl">
                      <StarIcon className="absolute -top-10 -left-10 h-16 w-16 animate-sparkle" />
@@ -92,7 +145,7 @@ export default function OrderStatusPage() {
 
                     <Card className="w-full pixel-border">
                         <CardHeader>
-                            <CardTitle className="text-3xl font-headline">Your Order Status</CardTitle>
+                            <CardTitle className="text-3xl font-headline text-shadow-sm">Your Order Status</CardTitle>
                             <CardDescription>Order #{order.id.split('-')[1]}</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
@@ -115,24 +168,25 @@ export default function OrderStatusPage() {
 
                             <Separator />
 
-                            <div className="text-center">
-                                <h3 className="text-lg font-semibold mb-2">Queue Status</h3>
-                                <p className="text-4xl font-bold text-primary">
-                                    {mockOrders.findIndex(o => o.id === order.id)}
-                                </p>
-                                <p className="text-muted-foreground">people in line before you</p>
+                            <div className="grid grid-cols-2 gap-4 text-center">
+                                <div>
+                                    <h3 className="text-lg font-semibold mb-1">Queue Position</h3>
+                                    <p className="text-4xl font-bold text-primary">
+                                        {mockOrders.findIndex(o => o.id === order.id) + 1}
+                                    </p>
+                                </div>
+                                 <div>
+                                    <h3 className="text-lg font-semibold mb-1">Your Total</h3>
+                                     <p className="text-4xl font-bold text-secondary">
+                                        ₹{order.total.toFixed(2)}
+                                    </p>
+                                </div>
                             </div>
                             
                             <Separator />
 
                             {order.status === 'ready' || order.status === 'completed' ? (
-                                <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm">
-                                    <h3 className="text-2xl font-bold text-accent-foreground mb-4">Scan Your Golden Coin!</h3>
-                                    <div className="flex justify-center">
-                                        <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
-                                    </div>
-                                    <p className="mt-4 text-muted-foreground">Show this QR code at the counter to collect your order.</p>
-                                </div>
+                               <GoldenCoin order={order} />
                             ) : (
                                 <div className="text-center">
                                     <Button size="lg" className="pixel-border" onClick={handleQuickChat}>

@@ -110,4 +110,22 @@
     animation: firework 0.8s ease-out forwards;
     transform-origin: center;
   }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow: 0 0 30px 10px rgba(255, 215, 0, 0.8); }
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes run-across {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100vw); }
+  }
+
+  .animate-run-across {
+    animation: run-across linear infinite;
+  }
 }
