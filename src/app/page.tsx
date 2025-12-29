@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CupSoda, Pizza, Utensils } from 'lucide-react';
 import AnimatedButton from '@/components/animated-button';
+import RunningCharacters from '@/components/running-characters';
 
 export default function Home() {
   return (
@@ -20,7 +21,9 @@ export default function Home() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md z-10">
+      <RunningCharacters />
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md z-10 mt-8">
         <AnimatedButton>
           <Button asChild size="lg" className="h-16 text-lg pixel-border hover:bg-accent hover:text-accent-foreground transition-transform transform hover:-translate-y-1 w-full">
             <Link href="/student">

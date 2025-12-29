@@ -93,6 +93,11 @@
     25% { transform: translateX(22px) rotate(30deg); }
     75% { transform: translateX(38px) rotate(-30deg); }
   }
+  
+  @keyframes run-across {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100vw); }
+  }
 
   @keyframes sparkle {
     0% {
