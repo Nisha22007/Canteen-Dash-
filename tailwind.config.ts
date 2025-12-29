@@ -97,12 +97,27 @@ export default {
           '0%, 100%': { filter: 'brightness(1)' },
           '50%': { filter: 'brightness(1.5)' },
         },
+        'firework': {
+          '0%': { transform: 'scale(0.5) translateY(0)', opacity: '1' },
+          '100%': { transform: 'scale(1) translateY(calc(var(--distance) * -1)) rotate(var(--angle))', opacity: '0' },
+        },
+        'run-leg-1': {
+          '0%, 100%': { transform: 'translateX(-50%)' },
+          '50%': { transform: 'translateX(50%)' },
+        },
+        'run-leg-2': {
+          '0%, 100%': { transform: 'translateX(50%)' },
+          '50%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'question-bounce': 'question-bounce 0.5s ease-in-out infinite',
         'flash': 'flash 0.3s ease-in-out infinite alternate',
+        'firework': 'firework 1s ease-out forwards',
+        'run-leg-1': 'run-leg-1 0.4s linear infinite',
+        'run-leg-2': 'run-leg-2 0.4s linear infinite',
       },
     },
   },
