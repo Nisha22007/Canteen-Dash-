@@ -12,7 +12,7 @@ export default function Home() {
       <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
       <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
 
-      <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border z-10">
+      <div className="relative mb-4 p-4 bg-primary/10 rounded-lg pixel-border z-10">
         <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
           Canteen Dash
         </h1>

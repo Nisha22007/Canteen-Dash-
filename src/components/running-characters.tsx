@@ -7,7 +7,7 @@ const OGCharacter = ({
   uri,
   speed,
   delay,
-  size = 50,
+  size = 65,
 }: {
   uri: string;
   speed: string;
@@ -16,7 +16,7 @@ const OGCharacter = ({
 }) => {
   return (
     <div
-      className="absolute bottom-[8px] z-10 animate-run-across"
+      className="absolute bottom-[5px] z-10 animate-run-across"
       style={
         {
           animationDuration: speed,
@@ -38,32 +38,32 @@ const OGCharacter = ({
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-2 h-[90px] w-full overflow-hidden border-b-[3px] border-black bg-[#5C94FC] z-0 flex flex-col justify-end">
+    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black bg-[#5C94FC] z-0 flex flex-col justify-end">
       {/* LINGUINI (LUIGI) */}
       <OGCharacter
-        uri="https://piskel-imgstore-b.appspot.com/img/8627376c-9407-11e8-883a-796594241e75.gif"
-        speed="4s"
+        uri="https://media.tenor.com/7S8Vv1_N_7AAAAAi/luigi-walk.gif"
+        speed="4.5s"
         delay="0s"
-        size={55}
+        size={70}
       />
       
       {/* MARIO */}
       <OGCharacter
-        uri="https://i.gifer.com/PYh.gif"
-        speed="5.5s"
+        uri="https://media.tenor.com/4D8Y8_S69m0AAAAi/mario-walk.gif"
+        speed="6s"
         delay="2s"
-        size={50}
+        size={60}
       />
 
       {/* PEACH */}
       <OGCharacter
         uri="https://media.tenor.com/S6G5E8f7mG8AAAAi/princess-peach-walk.gif"
-        speed="7s"
+        speed="8s"
         delay="4s"
-        size={50}
+        size={60}
       />
 
-      <div className="h-[10px] w-full bg-[#613915]" />
+      <div className="h-[10px] w-full bg-[#3d2616]" />
     </div>
   );
 }
