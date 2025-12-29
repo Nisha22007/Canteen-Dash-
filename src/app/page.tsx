@@ -11,30 +11,32 @@ export default function Home() {
       <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
       <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
 
-      <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border z-10">
-        <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
-          Canteen Dash
-        </h1>
-        <p className="text-xl md:text-2xl mt-4 text-foreground/80 font-pixel">
-          Press Start to Order
-        </p>
-      </div>
+      <div className="relative z-10 w-full max-w-2xl p-8 md:p-12 bg-card/80 rounded-lg pixel-border">
+        <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border">
+          <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
+            Canteen Dash
+          </h1>
+          <p className="text-xl md:text-2xl mt-4 text-foreground/80 font-pixel">
+            Press Start to Order
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md z-10 mt-8">
-        <AnimatedButton>
-          <Button asChild size="lg" className="h-16 text-lg pixel-border hover:bg-accent hover:text-accent-foreground transition-transform transform hover:-translate-y-1 w-full">
-            <Link href="/student">
-              Student Portal <ArrowRight className="ml-2 h-6 w-6" />
-            </Link>
-          </Button>
-        </AnimatedButton>
-        <AnimatedButton>
-          <Button asChild size="lg" variant="secondary" className="h-16 text-lg pixel-border hover:bg-primary hover:text-primary-foreground transition-transform transform hover:-translate-y-1 w-full">
-            <Link href="/staff">
-              Staff Dashboard <ArrowRight className="ml-2 h-6 w-6" />
-            </Link>
-          </Button>
-        </AnimatedButton>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md mx-auto mt-8">
+          <AnimatedButton>
+            <Button asChild size="lg" className="h-16 text-lg pixel-border hover:bg-accent hover:text-accent-foreground transition-transform transform hover:-translate-y-1 w-full">
+              <Link href="/student">
+                Student Portal <ArrowRight className="ml-2 h-6 w-6" />
+              </Link>
+            </Button>
+          </AnimatedButton>
+          <AnimatedButton>
+            <Button asChild size="lg" variant="secondary" className="h-16 text-lg pixel-border hover:bg-primary hover:text-primary-foreground transition-transform transform hover:-translate-y-1 w-full">
+              <Link href="/staff">
+                Staff Dashboard <ArrowRight className="ml-2 h-6 w-6" />
+              </Link>
+            </Button>
+          </AnimatedButton>
+        </div>
       </div>
       <div className="mt-12 text-muted-foreground text-sm z-10">
         <p>© {new Date().getFullYear()} Canteen Dash. All rights reserved.</p>
