@@ -40,6 +40,15 @@ export default function RunningCharacters() {
   return (
     <div className="w-full py-[10px]">
         <div className="relative w-full h-[80px] overflow-hidden border-b-4 border-black" style={{backgroundColor: '#5C94FC'}}>
+            
+            {/* TOAD - Karting fast */}
+            <MarioRunner
+                uri="https://media.tenor.com/P0X4h6g68dgAAAAi/toad-driving.gif"
+                speed={"3.5s"}
+                delay={"1s"}
+                size={45}
+            />
+
             {/* LINGUINI (LUIGI) */}
             <MarioRunner 
                 uri="https://www.mariomayhem.com/downloads/sprites/super_mario_bros_1/smb_luigi_walking.gif" 
