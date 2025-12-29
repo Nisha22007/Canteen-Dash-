@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 
-const MarioChar = ({
+const MarioRunner = ({
   uri,
   speed,
   delay,
@@ -40,30 +40,30 @@ export default function RunningCharacters() {
   return (
     <div className="relative my-4 h-[90px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{ backgroundColor: '#3b6bc4'}}>
       {/* LINGUINI (LUIGI) */}
-      <MarioChar 
-        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" 
-        speed={"4s"} 
+      <MarioRunner 
+        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%2343b047" 
+        speed={"4.5s"} 
         delay={"0s"} 
         size={60}
       />
       
       {/* MARIO */}
-      <MarioChar 
-        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" 
-        speed={"5.5s"} 
-        delay={"1.5s"} 
+      <MarioRunner 
+        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23e52521" 
+        speed={"6s"} 
+        delay={"2s"} 
         size={60}
       />
 
       {/* PEACH */}
-      <MarioChar 
-        uri="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" 
-        speed={"7s"} 
-        delay={"3s"} 
+      <MarioRunner 
+        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23ffc0cb" 
+        speed={"8s"} 
+        delay={"4s"} 
         size={60}
       />
       
-      <div className="absolute bottom-0 w-full h-[8px]" style={{backgroundColor: '#4d2a15'}} />
+      <div className="absolute bottom-0 w-full h-[6px]" style={{backgroundColor: '#613915'}} />
     </div>
   );
 }
