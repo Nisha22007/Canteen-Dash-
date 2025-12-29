@@ -10,8 +10,8 @@
     --card-foreground: 240 5% 15%;
     --popover: 60 33% 96%;
     --popover-foreground: 240 5% 15%;
-    --primary: 1 78% 52%;
-    --primary-foreground: 60 100% 98%;
+    --primary: 356 78% 52%;
+    --primary-foreground: 356 100% 98%;
     --secondary: 200 95% 43%;
     --secondary-foreground: 0 0% 100%;
     --muted: 356 30% 90%;
@@ -86,11 +86,6 @@
     from { transform: translateX(-100px); }
     to { transform: translateX(100vw); }
   }
-
-  @keyframes walk-sprite {
-    from { background-position: 0 0; }
-    to { background-position: -100% 0; }
-  }
   
   @keyframes sparkle {
     0% {
@@ -125,12 +120,6 @@
   .animate-run-across {
     animation-name: run-across;
     animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-
-  .animate-walk-sprite {
-    animation-name: walk-sprite;
-    animation-timing-function: steps(3);
     animation-iteration-count: infinite;
   }
 
