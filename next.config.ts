@@ -87,6 +87,12 @@ const nextConfig: NextConfig = {
         hostname: 'api.iconify.design',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.mariomayhem.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

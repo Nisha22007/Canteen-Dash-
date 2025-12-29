@@ -7,7 +7,7 @@ const MarioRunner = ({
   uri,
   speed,
   delay,
-  size = 65,
+  size = 50,
 }: {
   uri: string;
   speed: string;
@@ -16,7 +16,7 @@ const MarioRunner = ({
 }) => {
   return (
     <div
-      className="absolute bottom-[8px] z-[100] animate-run-across"
+      className="absolute bottom-[5px] z-[999] animate-run-across"
       style={
         {
           animationDuration: speed,
@@ -38,29 +38,31 @@ const MarioRunner = ({
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{backgroundColor: '#3b6bc4'}}>
-      {/* LINGUINI (LUIGI) */}
-      <MarioRunner 
-        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%2343b047" 
-        speed={"4.5s"} 
-        delay={"0s"} 
-      />
-      
-      {/* MARIO */}
-      <MarioRunner 
-        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23e52521" 
-        speed={"6s"} 
-        delay={"2s"} 
-      />
+    <div className="w-full py-[10px]">
+        <div className="relative w-full h-[80px] overflow-hidden border-b-4 border-black" style={{backgroundColor: '#5C94FC'}}>
+            {/* LINGUINI (LUIGI) */}
+            <MarioRunner 
+                uri="https://www.mariomayhem.com/downloads/sprites/super_mario_bros_1/smb_luigi_walking.gif" 
+                speed={"4.5s"} 
+                delay={"0s"} 
+            />
+            
+            {/* MARIO */}
+            <MarioRunner 
+                uri="https://www.mariomayhem.com/downloads/sprites/super_mario_bros_1/smb_mario_walking.gif" 
+                speed={"6s"} 
+                delay={"2s"} 
+            />
 
-      {/* PEACH */}
-      <MarioRunner 
-        uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23ffc0cb" 
-        speed={"8s"} 
-        delay={"4s"} 
-      />
-      
-      <div className="absolute bottom-0 w-full h-[8px]" style={{backgroundColor: '#613915'}} />
+            {/* PEACH */}
+            <MarioRunner 
+                uri="https://www.mariomayhem.com/downloads/sprites/super_mario_bros_1/smb_princess_peach_walking.gif" 
+                speed={"8s"} 
+                delay={"4s"} 
+            />
+            
+            <div className="absolute bottom-0 w-full h-[6px]" style={{backgroundColor: '#613915'}} />
+        </div>
     </div>
   );
 }
