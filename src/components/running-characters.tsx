@@ -7,7 +7,7 @@ const MarioRunner = ({
   uri,
   speed,
   delay,
-  size = 60,
+  size = 65,
 }: {
   uri: string;
   speed: string;
@@ -16,7 +16,7 @@ const MarioRunner = ({
 }) => {
   return (
     <div
-      className="absolute bottom-[5px] z-[100] animate-run-across"
+      className="absolute bottom-[8px] z-[100] animate-run-across"
       style={
         {
           animationDuration: speed,
@@ -38,13 +38,12 @@ const MarioRunner = ({
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-4 h-[90px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{ backgroundColor: '#3b6bc4'}}>
+    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{backgroundColor: '#3b6bc4'}}>
       {/* LINGUINI (LUIGI) */}
       <MarioRunner 
         uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%2343b047" 
         speed={"4.5s"} 
         delay={"0s"} 
-        size={60}
       />
       
       {/* MARIO */}
@@ -52,7 +51,6 @@ export default function RunningCharacters() {
         uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23e52521" 
         speed={"6s"} 
         delay={"2s"} 
-        size={60}
       />
 
       {/* PEACH */}
@@ -60,10 +58,9 @@ export default function RunningCharacters() {
         uri="https://api.iconify.design/pixelarticons:human-run.svg?color=%23ffc0cb" 
         speed={"8s"} 
         delay={"4s"} 
-        size={60}
       />
       
-      <div className="absolute bottom-0 w-full h-[6px]" style={{backgroundColor: '#613915'}} />
+      <div className="absolute bottom-0 w-full h-[8px]" style={{backgroundColor: '#613915'}} />
     </div>
   );
 }
