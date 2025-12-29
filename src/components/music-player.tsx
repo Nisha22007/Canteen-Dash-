@@ -51,7 +51,7 @@ export default function MusicPlayer() {
           melody,
           '8n'
         );
-        Tone.Transport.bpm.value = 90;
+        Tone.Transport.bpm.value = 60;
       }
       setIsInitialized(true);
     }
