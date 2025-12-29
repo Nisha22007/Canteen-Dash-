@@ -64,8 +64,8 @@ export default function OrderStatusPage() {
             if (foundOrder) {
                 setOrder(foundOrder);
             } else {
-                 // If no specific order found, create a mock one with the ID from URL
-                setOrder({...mockOrders[2], id: orderId}); // Use ready status by default
+                 // If no specific order found, create a mock one with the ID from URL, default to preparing
+                setOrder({...mockOrders[1], id: orderId}); 
             }
         }
     }, [user, loading, router, orderId]);
