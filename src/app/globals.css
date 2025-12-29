@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 45 90% 90%;
+    --background: 47 82% 95%;
     --foreground: 240 5% 15%;
     --card: 60 33% 96%;
     --card-foreground: 240 5% 15%;
@@ -16,7 +16,7 @@
     --secondary-foreground: 0 0% 100%;
     --muted: 356 30% 90%;
     --muted-foreground: 240 5% 45%;
-    --accent: 130 60% 45%;
+    --accent: 130 70% 40%;
     --accent-foreground: 130 100% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -82,23 +82,16 @@
     50% { transform: translateY(-20px) rotate(5deg); }
   }
 
-  @keyframes run-leg-1 {
-    0%, 100% { transform: translateX(0px) rotate(0deg); }
-    25% { transform: translateX(-8px) rotate(-30deg); }
-    75% { transform: translateX(8px) rotate(30deg); }
-  }
-
-  @keyframes run-leg-2 {
-    0%, 100% { transform: translateX(30px) rotate(0deg); }
-    25% { transform: translateX(22px) rotate(30deg); }
-    75% { transform: translateX(38px) rotate(-30deg); }
-  }
-  
   @keyframes run-across {
     from { transform: translateX(-100px); }
     to { transform: translateX(100vw); }
   }
 
+  @keyframes walk-sprite {
+    from { background-position: 0 0; }
+    to { background-position: -100% 0; }
+  }
+  
   @keyframes sparkle {
     0% {
       transform: translate(-50%, -50%) scale(0);
@@ -129,13 +122,16 @@
     animation: hop 1s ease-in-out infinite;
   }
 
-  .animate-run-leg-1 {
-      animation: run-leg-1 0.5s linear infinite;
-      transform-origin: top right;
+  .animate-run-across {
+    animation-name: run-across;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
   }
-  .animate-run-leg-2 {
-      animation: run-leg-2 0.5s linear infinite;
-      transform-origin: top left;
+
+  .animate-walk-sprite {
+    animation-name: walk-sprite;
+    animation-timing-function: steps(3);
+    animation-iteration-count: infinite;
   }
 
   .animate-sparkle {
