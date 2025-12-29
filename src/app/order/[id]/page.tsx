@@ -15,7 +15,7 @@ import { MessageSquare, CupSoda, Pizza } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { FireFlowerIcon, MushroomIcon, StarIcon } from '@/components/pixel-icons';
+import { MushroomIcon, StarIcon } from '@/components/pixel-icons';
 
 const getImageUrl = (id: string) => {
     const img = PlaceHolderImages.find(p => p.id === id);
@@ -34,54 +34,17 @@ const statusSteps = {
     completed: { value: 100, label: "Order Completed" },
 };
 
-type Firework = {
-  id: number;
-  angle: number;
-  distance: number;
-};
-
-const GoldenCoin = ({ order }: { order: Order }) => {
-    const [fireworks, setFireworks] = useState<Firework[]>([]);
-
-    useEffect(() => {
-        if (order.status === 'ready') {
-            const newFireworks: Firework[] = Array.from({ length: 20 }).map((_, i) => ({
-              id: Date.now() + i,
-              angle: (i / 20) * 360,
-              distance: Math.random() * 80 + 50,
-            }));
-            setFireworks(newFireworks);
-
-            const timer = setTimeout(() => setFireworks([]), 1200);
-            return () => clearTimeout(timer);
-        }
-    }, [order.status]);
-
-    return (
-        <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm relative">
-            <h3 className="text-2xl font-bold text-accent-foreground mb-4 text-shadow-sm">Scan Your Golden Coin!</h3>
-            <div className="flex justify-center">
-                 <div className="relative w-[220px] h-[220px] flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-full bg-yellow-400 animate-glow pixel-border z-0"></div>
-                     <div className="relative z-10 w-[200px] h-[200px]">
-                        <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
-                        {fireworks.map((sparkle) => (
-                           <FireFlowerIcon
-                                key={sparkle.id}
-                                className="absolute top-1/2 left-1/2 text-orange-500 animate-firework"
-                                style={{
-                                '--angle': `${sparkle.angle}deg`,
-                                '--distance': `${sparkle.distance}px`,
-                                } as React.CSSProperties}
-                            />
-                        ))}
-                     </div>
-                </div>
+const ReadyForPickup = () => (
+    <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm">
+        <h3 className="text-2xl font-bold text-accent-foreground mb-4 text-shadow-sm">Collect Your Order!</h3>
+         <div className="flex justify-center">
+            <div className="relative w-[200px] h-[200px]">
+                <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
             </div>
-            <p className="mt-4 text-muted-foreground">Show this at the counter to collect your order.</p>
         </div>
-    );
-};
+        <p className="mt-4 text-muted-foreground">Scan this QR Code at the counter.</p>
+    </div>
+);
 
 
 export default function OrderStatusPage() {
@@ -186,7 +149,7 @@ export default function OrderStatusPage() {
                             <Separator />
 
                             {order.status === 'ready' || order.status === 'completed' ? (
-                               <GoldenCoin order={order} />
+                               <ReadyForPickup />
                             ) : (
                                 <div className="text-center">
                                     <Button size="lg" className="pixel-border" onClick={handleQuickChat}>
