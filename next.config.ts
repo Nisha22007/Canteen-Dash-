@@ -66,12 +66,6 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'media.tenor.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'www.smashbros.com',
         port: '',
         pathname: '/**',
@@ -88,12 +82,6 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-      {
-        protocol: 'https',
-        hostname: 'www.mariomayhem.com',
-        port: '',
-        pathname: '/**',
-      }
     ],
   },
 };

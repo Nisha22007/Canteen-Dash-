@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CupSoda, Pizza, Utensils } from 'lucide-react';
 import AnimatedButton from '@/components/animated-button';
-import RunningCharacters from '@/components/running-characters';
 
 export default function Home() {
   return (
@@ -12,17 +11,13 @@ export default function Home() {
       <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
       <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
 
-      <div className="relative mb-4 p-4 bg-primary/10 rounded-lg pixel-border z-10">
+      <div className="relative mb-8 p-4 bg-primary/10 rounded-lg pixel-border z-10">
         <h1 className="text-5xl md:text-7xl font-bold text-primary font-pixel text-shadow">
           Canteen Dash
         </h1>
         <p className="text-xl md:text-2xl mt-4 text-foreground/80 font-pixel">
           Press Start to Order
         </p>
-      </div>
-
-      <div className="w-full z-10 my-4">
-        <RunningCharacters />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md z-10 mt-8">

@@ -82,11 +82,6 @@
     50% { transform: translateY(-20px) rotate(5deg); }
   }
 
-  @keyframes run-across {
-    from { transform: translateX(-100px); }
-    to { transform: translateX(110vw); }
-  }
-  
   @keyframes sparkle {
     0% {
       transform: translate(-50%, -50%) scale(0);
@@ -115,12 +110,6 @@
 
   .animate-hop {
     animation: hop 1s ease-in-out infinite;
-  }
-
-  .animate-run-across {
-    animation-name: run-across;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
   }
 
   .animate-sparkle {
