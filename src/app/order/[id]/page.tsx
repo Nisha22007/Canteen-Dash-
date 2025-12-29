@@ -11,10 +11,11 @@ import { mockOrders } from '@/lib/mock-data';
 import type { Order } from '@/lib/types';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
-import { MessageSquare, CheckCircle } from 'lucide-react';
+import { MessageSquare, CheckCircle, Utensils, CupSoda, Pizza } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { MushroomIcon, StarIcon } from '@/components/pixel-icons';
 
 const getImageUrl = (id: string) => {
     const img = PlaceHolderImages.find(p => p.id === id);
@@ -73,60 +74,76 @@ export default function OrderStatusPage() {
     return (
         <div className="flex flex-col min-h-screen">
             <Header />
-            <main className="container mx-auto p-4 md:p-8 flex-grow flex items-center justify-center">
-                <Card className="w-full max-w-2xl pixel-border">
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-headline">Your Order Status</CardTitle>
-                        <CardDescription>Order #{order.id.split('-')[1]}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-6">
-                        <div>
-                            <div className="flex justify-between items-center mb-2">
-                                <p className="font-semibold">{progressLabel}</p>
-                                {order.status === 'preparing' && order.estimatedTime && (
-                                    <p className="text-sm text-primary font-bold animate-pulse">
-                                        Ready in about {order.estimatedTime} mins
-                                    </p>
-                                )}
-                            </div>
-                            <Progress value={progress} className="h-4 pixel-border-sm" />
-                            <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                                <span>Placed</span>
-                                <span>Preparing</span>
-                                <span>Ready</span>
-                            </div>
-                        </div>
+            <main className="container mx-auto p-4 md:p-8 flex-grow flex items-center justify-center relative overflow-hidden">
+                {/* Decorative Icons */}
+                <Utensils className="absolute top-1/4 left-1/4 h-32 w-32 text-primary/10 -translate-x-1/2 -translate-y-1/2" />
+                <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
+                <Pizza className="absolute top-10 right-20 h-24 w-24 text-accent/10 rotate-12" />
 
-                        <Separator />
+                <div className="relative w-full max-w-2xl">
+                     <StarIcon className="absolute -top-10 -left-10 h-16 w-16 animate-sparkle" />
+                     <MushroomIcon className="absolute -top-5 -left-5 h-12 w-12" />
+                     <StarIcon className="absolute -top-10 -right-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.2s' }} />
+                     <MushroomIcon className="absolute -top-5 -right-5 h-12 w-12 -scale-x-100" />
+                     <StarIcon className="absolute -bottom-10 -left-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.4s' }} />
+                     <MushroomIcon className="absolute -bottom-5 -left-5 h-12 w-12" />
+                     <StarIcon className="absolute -bottom-10 -right-10 h-16 w-16 animate-sparkle" style={{ animationDelay: '0.6s' }}/>
+                     <MushroomIcon className="absolute -bottom-5 -right-5 h-12 w-12 -scale-x-100" />
 
-                        <div className="text-center">
-                            <h3 className="text-lg font-semibold mb-2">Queue Status</h3>
-                            <p className="text-4xl font-bold text-primary">
-                                {mockOrders.findIndex(o => o.id === order.id)}
-                            </p>
-                            <p className="text-muted-foreground">people in line before you</p>
-                        </div>
-                        
-                        <Separator />
-
-                        {order.status === 'ready' || order.status === 'completed' ? (
-                            <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm">
-                                <h3 className="text-2xl font-bold text-accent-foreground mb-4">Scan Your Golden Coin!</h3>
-                                <div className="flex justify-center">
-                                    <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
+                    <Card className="w-full pixel-border">
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-headline">Your Order Status</CardTitle>
+                            <CardDescription>Order #{order.id.split('-')[1]}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <div>
+                                <div className="flex justify-between items-center mb-2">
+                                    <p className="font-semibold">{progressLabel}</p>
+                                    {order.status === 'preparing' && order.estimatedTime && (
+                                        <p className="text-sm text-primary font-bold animate-pulse">
+                                            Ready in about {order.estimatedTime} mins
+                                        </p>
+                                    )}
                                 </div>
-                                <p className="mt-4 text-muted-foreground">Show this QR code at the counter to collect your order.</p>
+                                <Progress value={progress} className="h-4 pixel-border-sm" />
+                                <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                                    <span>Placed</span>
+                                    <span>Preparing</span>
+                                    <span>Ready</span>
+                                </div>
                             </div>
-                        ) : (
+
+                            <Separator />
+
                             <div className="text-center">
-                                <Button size="lg" className="pixel-border" onClick={handleQuickChat}>
-                                    <MessageSquare className="mr-2 h-5 w-5" />
-                                    I'm heading there now!
-                                </Button>
+                                <h3 className="text-lg font-semibold mb-2">Queue Status</h3>
+                                <p className="text-4xl font-bold text-primary">
+                                    {mockOrders.findIndex(o => o.id === order.id)}
+                                </p>
+                                <p className="text-muted-foreground">people in line before you</p>
                             </div>
-                        )}
-                    </CardContent>
-                </Card>
+                            
+                            <Separator />
+
+                            {order.status === 'ready' || order.status === 'completed' ? (
+                                <div className="text-center p-4 bg-accent/20 rounded-md pixel-border-sm">
+                                    <h3 className="text-2xl font-bold text-accent-foreground mb-4">Scan Your Golden Coin!</h3>
+                                    <div className="flex justify-center">
+                                        <Image src={getImageUrl('qr-code')} alt="QR Code" width={200} height={200} className="rounded-lg pixel-border" data-ai-hint={getImageHint('qr-code')} />
+                                    </div>
+                                    <p className="mt-4 text-muted-foreground">Show this QR code at the counter to collect your order.</p>
+                                </div>
+                            ) : (
+                                <div className="text-center">
+                                    <Button size="lg" className="pixel-border" onClick={handleQuickChat}>
+                                        <MessageSquare className="mr-2 h-5 w-5" />
+                                        I'm heading there now!
+                                    </Button>
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+                </div>
             </main>
         </div>
     );
