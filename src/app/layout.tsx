@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/hooks/use-auth';
+import MusicPlayer from '@/components/music-player';
 
 export const metadata: Metadata = {
   title: 'Canteen Dash',
@@ -28,6 +29,7 @@ export default function RootLayout({
           {children}
         </AuthProvider>
         <Toaster />
+        <MusicPlayer />
       </body>
     </html>
   );
