@@ -6,7 +6,7 @@ import { MushroomIcon, StarIcon } from '@/components/pixel-icons';
 
 export default function Home() {
   return (
-    <main className="relative flex flex-col items-center justify-center min-h-screen bg-background p-4 text-center overflow-hidden">
+    <main className="relative flex flex-col items-center justify-center min-h-screen p-4 text-center overflow-hidden retro-grid-background">
       {/* Decorative Icons */}
       <Utensils className="absolute top-1/4 left-1/4 h-32 w-32 text-primary/10 -translate-x-1/2 -translate-y-1/2" />
       <CupSoda className="absolute bottom-1/4 right-1/4 h-40 w-40 text-secondary/10 translate-x-1/2 translate-y-1/2" />
