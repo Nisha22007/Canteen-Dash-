@@ -3,11 +3,11 @@
 import React from 'react';
 import Image from 'next/image';
 
-const OGCharacter = ({
+const MarioChar = ({
   uri,
   speed,
   delay,
-  size = 65,
+  size = 60,
 }: {
   uri: string;
   speed: string;
@@ -16,7 +16,7 @@ const OGCharacter = ({
 }) => {
   return (
     <div
-      className="absolute bottom-[5px] z-10 animate-run-across"
+      className="absolute bottom-[5px] z-[100] animate-run-across"
       style={
         {
           animationDuration: speed,
@@ -38,32 +38,32 @@ const OGCharacter = ({
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black bg-[#5C94FC] z-0 flex flex-col justify-end">
+    <div className="relative my-4 h-[100px] w-full overflow-hidden border-b-4 border-black z-[1] flex flex-col justify-end" style={{ backgroundColor: '#3b6bc4'}}>
       {/* LINGUINI (LUIGI) */}
-      <OGCharacter
-        uri="https://media.tenor.com/7S8Vv1_N_7AAAAAi/luigi-walk.gif"
-        speed="4.5s"
+      <MarioChar
+        uri="https://www.smashbros.com/assets_v2/img/character/luigi/main.png"
+        speed="4s"
         delay="0s"
         size={70}
       />
       
       {/* MARIO */}
-      <OGCharacter
-        uri="https://media.tenor.com/4D8Y8_S69m0AAAAi/mario-walk.gif"
+      <MarioChar
+        uri="https://www.smashbros.com/assets_v2/img/character/mario/main.png"
         speed="6s"
         delay="2s"
-        size={60}
+        size={65}
       />
 
       {/* PEACH */}
-      <OGCharacter
-        uri="https://media.tenor.com/S6G5E8f7mG8AAAAi/princess-peach-walk.gif"
+      <MarioChar
+        uri="https://www.smashbros.com/assets_v2/img/character/peach/main.png"
         speed="8s"
         delay="4s"
-        size={60}
+        size={65}
       />
 
-      <div className="h-[10px] w-full bg-[#3d2616]" />
+      <div className="h-[5px] w-full bg-black" />
     </div>
   );
 }
