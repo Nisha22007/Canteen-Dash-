@@ -39,6 +39,18 @@ const nextConfig: NextConfig = {
         hostname: 'img.itch.zone',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'pngimg.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.pngplay.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

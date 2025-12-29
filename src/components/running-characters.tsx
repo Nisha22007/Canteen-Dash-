@@ -3,18 +3,20 @@
 import React from 'react';
 import Image from 'next/image';
 
-const WalkingCharacter = ({
-  color,
+const OGCharacter = ({
+  uri,
   speed,
   delay,
+  size = 50,
 }: {
-  color: string;
+  uri: string;
   speed: string;
   delay: string;
+  size?: number;
 }) => {
   return (
     <div
-      className="absolute bottom-1 animate-run-across"
+      className="absolute bottom-5 z-10 animate-run-across"
       style={
         {
           animationDuration: speed,
@@ -22,28 +24,42 @@ const WalkingCharacter = ({
         } as React.CSSProperties
       }
     >
-      <div
-        className="w-10 h-10 rounded-sm flex justify-center items-center border border-black"
-        style={{ backgroundColor: color }}
-      >
-        <Image
-          src="https://api.iconify.design/pixelarticons:human.svg?color=white"
-          alt="character"
-          width={30}
-          height={30}
-        />
-      </div>
+      <Image
+        src={uri}
+        alt="character"
+        width={size}
+        height={size}
+        style={{ objectFit: 'contain' }}
+      />
     </div>
   );
 };
 
 export default function RunningCharacters() {
   return (
-    <div className="relative my-2 h-[80px] w-full overflow-hidden border-b-4 border-[#3d2616] bg-[#3b6bc4] z-0">
-      <WalkingCharacter color="#FFC0CB" speed="7s" delay="0s" />
-      <WalkingCharacter color="#E52521" speed="5s" delay="2s" />
-      <WalkingCharacter color="#43B047" speed="4s" delay="1s" />
-      <div className="absolute bottom-0 w-full h-1 bg-black" />
+    <div className="relative my-2 h-[100px] w-full overflow-hidden border-b-4 border-black bg-[#5C94FC] z-0 flex flex-col justify-end">
+      {/* LINGUINI (LUIGI) */}
+      <OGCharacter
+        uri="https://pngimg.com/d/mario_PNG55.png" // Luigi Sprite
+        speed="4.5s"
+        delay="0s"
+      />
+      
+      {/* MARIO */}
+      <OGCharacter
+        uri="https://pngimg.com/d/mario_PNG125.png" // Mario Sprite
+        speed="5.5s"
+        delay="1.5s"
+      />
+
+      {/* PEACH */}
+      <OGCharacter
+        uri="https://www.pngplay.com/wp-content/uploads/12/Princess-Peach-8-Bit-PNG-HD-Quality.png"
+        speed="7s"
+        delay="3s"
+      />
+
+      <div className="h-[15px] w-full bg-[#613915]" />
     </div>
   );
 }

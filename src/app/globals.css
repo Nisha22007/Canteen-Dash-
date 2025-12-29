@@ -84,7 +84,7 @@
 
   @keyframes run-across {
     from { transform: translateX(-100px); }
-    to { transform: translateX(100vw); }
+    to { transform: translateX(110vw); }
   }
   
   @keyframes sparkle {
