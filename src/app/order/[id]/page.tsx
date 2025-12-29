@@ -65,7 +65,7 @@ export default function OrderStatusPage() {
                 setOrder(foundOrder);
             } else {
                  // If no specific order found, create a mock one with the ID from URL, default to preparing
-                setOrder({...mockOrders[1], id: orderId}); 
+                setOrder({...mockOrders[1], id: orderId, status: 'preparing' }); 
             }
         }
     }, [user, loading, router, orderId]);
@@ -79,7 +79,7 @@ export default function OrderStatusPage() {
 
     if (loading || !user || !order) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex items-center justify-center min-h-screen mario-block-background">
                 <LoadingBlock />
             </div>
         );
@@ -89,7 +89,7 @@ export default function OrderStatusPage() {
     const progressLabel = statusSteps[order.status].label;
 
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen mario-block-background">
             <Header />
             <main className="container mx-auto p-4 md:p-8 flex-grow flex items-center justify-center relative overflow-hidden">
                 {/* Decorative Icons */}

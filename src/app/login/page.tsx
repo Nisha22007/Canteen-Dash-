@@ -9,7 +9,7 @@ export default function LoginPage() {
   const { signInWithGoogle, loading } = useAuth();
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
+    <div className="flex items-center justify-center min-h-screen bg-background mario-block-background">
       <div className="w-full max-w-sm mx-auto text-center p-8 bg-card rounded-lg shadow-lg pixel-border">
         <h1 className="text-4xl font-bold text-primary font-headline mb-4 text-shadow-sm">
           Canteen Dash

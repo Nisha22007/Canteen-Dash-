@@ -232,7 +232,7 @@ export default function StudentPage() {
 
     if (loading || !user) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex items-center justify-center min-h-screen mario-block-background">
                 <LoadingBlock />
             </div>
         );
@@ -249,7 +249,7 @@ export default function StudentPage() {
     const sandwichAndEgg = menuItems.filter(i => i.category === "Sandwich & Egg");
 
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen mario-block-background">
             <Header />
             <main className="container mx-auto p-4 md:p-8">
                 <CrowdMeter />

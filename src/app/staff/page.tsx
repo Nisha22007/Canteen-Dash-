@@ -163,7 +163,7 @@ export default function StaffPage() {
     
     if (loading || !user) {
         return (
-            <div className="flex items-center justify-center min-h-screen">
+            <div className="flex items-center justify-center min-h-screen mario-block-background">
                 <LoadingBlock />
             </div>
         );
@@ -175,7 +175,7 @@ export default function StaffPage() {
 
 
     return (
-        <div className="flex flex-col min-h-screen">
+        <div className="flex flex-col min-h-screen mario-block-background">
             <Header />
             <main className="container mx-auto p-4 md:p-8 flex-grow">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
