@@ -24,8 +24,7 @@ export const FireFlowerIcon = ({ className }: { className?: string }) => (
 
 export const StarIcon = ({ className, ...props }: { className?: string; style?: React.CSSProperties }) => (
     <svg viewBox="0 0 16 16" {...svgProps} className={cn(svgProps.className, className)} {...props}>
-      <path fill="#FFD700" d="M8,0 L10,5 L15,5 L11,8 L13,13 L8,10 L3,13 L5,8 L1,5 L6,5 Z" />
-      <path fill="#000" d="M7,3 h1 v1 h-1 z M10,3 h1 v1 h-1 z" />
-      <path fill="#000" d="M8,4 h1 v1 h-1 z" />
+      <path fill="#FFD700" d="M8,1L9.5,5H14L10.5,7.5L12,12L8,9.5L4,12L5.5,7.5L2,5H6.5L8,1Z" />
+      <path fill="#000" d="M6,6 h1 v2 h-1 z M9,6 h1 v2 h-1 z" />
     </svg>
   );
